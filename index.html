@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Briefing Dashboard - Premium</title>
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        },
+                        accent: {
+                            500: '#3b82f6',
+                            400: '#60a5fa',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark-900 text-slate-200 font-sans antialiased min-h-screen selection:bg-accent-500 selection:text-white pb-20">
+    
+    <!-- Background Decorators -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-blue-600/10 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-600/10 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 pb-6 border-b border-dark-700/50 header-animate">
+            <div>
+                <h1 class="text-3xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400 mb-2">
+                    Morning Briefing
+                </h1>
+                <p id="date-subtitle" class="text-lg text-slate-400 font-medium">로딩 중...</p>
+            </div>
+            <div class="mt-4 md:mt-0 flex flex-col items-end gap-2">
+                <div class="flex items-center gap-2 bg-dark-800/80 px-5 py-2.5 rounded-full border border-dark-700 shadow-lg backdrop-blur-sm">
+                    <div class="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></div>
+                    <span class="text-sm font-semibold tracking-wider text-slate-200" id="live-time">00:00:00</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Loading State -->
+        <div id="loading" class="flex flex-col items-center justify-center py-32">
+            <i data-lucide="loader-2" class="w-12 h-12 text-accent-500 animate-spin mb-4"></i>
+            <p class="text-lg text-slate-400 animate-pulse">데이터를 대시보드 UI로 변환 중입니다...</p>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <main id="dashboard-grid" class="hidden grid-cols-1 md:grid-cols-12 gap-6">
+            
+            <!-- Weather Card (Top Section) -->
+            <div class="card md:col-span-12 slide-up" style="animation-delay: 0.1s;">
+                <div class="card-header flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="sun" class="text-yellow-400 w-6 h-6"></i>
+                        <h2 class="text-xl font-bold font-semibold text-white">오늘의 날씨 <span id="weather-date" class="text-sm font-normal text-slate-400 ml-2"></span></h2>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="weather-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <!-- Custom Widgets Injected Here -->
+                    </div>
+                    <p id="weather-desc" class="mt-4 text-slate-400 italic text-sm"></p>
+                </div>
+            </div>
+
+            <!-- Global Exchange & Commodities -->
+            <div class="card md:col-span-6 slide-up" style="animation-delay: 0.2s;">
+                <div class="card-header">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="landmark" class="text-emerald-400 w-6 h-6"></i>
+                        <h2 class="text-xl font-bold font-semibold text-white">환율 및 귀금속</h2>
+                    </div>
+                </div>
+                <!-- Flex Widget Container -->
+                <div class="card-body grid grid-cols-1 sm:grid-cols-2 gap-4" id="exchange-grid">
+                </div>
+            </div>
+
+            <!-- Oil Prices -->
+            <div class="card md:col-span-6 slide-up" style="animation-delay: 0.3s;">
+                <div class="card-header">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="fuel" class="text-orange-400 w-6 h-6"></i>
+                        <h2 class="text-xl font-bold font-semibold text-white">글로벌 및 국내 유가</h2>
+                    </div>
+                </div>
+                <!-- Flex Widget Container -->
+                <div class="card-body grid grid-cols-1 sm:grid-cols-2 gap-4" id="oil-grid">
+                </div>
+            </div>
+
+            <!-- Global News Feed -->
+            <div class="card md:col-span-7 slide-up" style="animation-delay: 0.4s;">
+                <div class="card-header">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="globe" class="text-purple-400 w-6 h-6"></i>
+                        <h2 class="text-xl font-bold font-semibold text-white">글로벌 경제 중요 헤드라인</h2>
+                    </div>
+                </div>
+                <div class="card-body flex flex-col gap-4" id="news-list">
+                    <!-- News Injected -->
+                </div>
+            </div>
+
+            <!-- Stock Market -->
+            <div class="card md:col-span-5 slide-up" style="animation-delay: 0.5s;">
+                <div class="card-header">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="trending-up" class="text-rose-400 w-6 h-6"></i>
+                        <h2 class="text-xl font-bold font-semibold text-white">국내 증시 동향</h2>
+                    </div>
+                </div>
+                <div class="card-body flex flex-col gap-4" id="stock-list">
+                    <!-- Stocks Injected -->
+                </div>
+            </div>
+
+        </main>
+        
+        <p class="text-center text-slate-500 text-sm mt-12 hidden" id="footer-text">
+            본 프리미엄 대시보드는 매일 아침 즉각 업데이트됩니다.
+        </p>
+    </div>
+
+    <!-- Data Injection & Vanilla JS -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
